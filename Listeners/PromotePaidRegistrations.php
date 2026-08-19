@@ -23,6 +23,14 @@ class PromotePaidRegistrations
 {
     public function handle(CheckoutSettled $event): void
     {
+        // CheckoutSettled is dispatched for every extracted vertical's branch
+        // (contract surface 10, amended at 0.13.0); the metadata key routes
+        // it — a session without event_registration_checkout belongs to
+        // another vertical and this listener no-ops before any read.
+        if (empty($event->metadata->event_registration_checkout)) {
+            return;
+        }
+
         $session   = $event->session;
         $sessionId = $session->id;
 

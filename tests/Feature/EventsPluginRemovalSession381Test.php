@@ -71,7 +71,8 @@ it('leaves both models unobserved — writes fire no plugin hooks', function () 
 
 it('withdraws the importer contribution from every core surface', function () {
     expect(app(ImporterRegistry::class)->find('events'))->toBeNull()
-        ->and((new \App\Filament\Pages\ImporterPage())->getPluginImporters())->toBe([]);
+        ->and(collect((new \App\Filament\Pages\ImporterPage())->getPluginImporters())->pluck('slug'))
+            ->not->toContain('events');
 
     expect(fn () => CsvTemplateService::headersFor('events'))
         ->toThrow(InvalidArgumentException::class);
