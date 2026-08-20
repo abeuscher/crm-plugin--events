@@ -42,7 +42,7 @@ class EventsListingDefinition extends WidgetDefinition
     public function assets(): array
     {
         return [
-            'scss' => ['vendor/nonprofitcrm/events/Widgets/EventsListing/styles.scss', 'app/Widgets/BlogPager/styles.scss'],
+            'scss' => ['vendor/nonprofitcrm/events/Widgets/EventsListing/styles.scss', 'resources/scss/widgets/_shared-pager.scss'],
             'js'   => ['vendor/nonprofitcrm/events/Widgets/EventsListing/script.js'],
             'libs' => ['swiper'],
         ];

@@ -9,7 +9,7 @@ arc, Stage D — the first extracted migration-owning, testsuite-carrying
 plugin).
 
 **Package:** `nonprofitcrm/events`
-**Implements plugin contract:** `0.13.0` (`docs/plugin-contract.md` in the core repo)
+**Implements plugin contract:** `0.20.0` (`docs/plugin-contract.md` in the core repo)
 
 ## How this package is consumed
 
