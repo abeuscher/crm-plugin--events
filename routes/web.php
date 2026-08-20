@@ -32,7 +32,16 @@ Route::middleware('web')->group(function (): void {
         ->name('events.register')
         ->middleware('throttle:10,1');
 
-    Route::post('/account/events/{slug}/register', [PortalEventRegistrationController::class, 'store'])
-        ->name('portal.events.register')
-        ->middleware(['portal.auth', 'verified:portal.verification.notice']);
+    // Portal event registration — a soft dependency on the member-portal
+    // capability (docs/plugin-contract.md surface 13, contract 0.18.0). The
+    // MemberPortal plugin owns the portal guard and the 'portal.auth'
+    // middleware alias; middleware aliases resolve at dispatch, so with the
+    // portal absent this route would 500 on the unresolvable alias instead of
+    // vanishing. Registering only when the capability is present makes the
+    // route fall to core's catch-all (405/404 — the established vanish shape).
+    if (app(\App\Plugins\CapabilityRegistry::class)->present('member-portal')) {
+        Route::post('/account/events/{slug}/register', [PortalEventRegistrationController::class, 'store'])
+            ->name('portal.events.register')
+            ->middleware(['portal.auth', 'verified:portal.verification.notice']);
+    }
 });
